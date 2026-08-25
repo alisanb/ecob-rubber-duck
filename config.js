@@ -1,0 +1,177 @@
+const landingConfig = {
+    telegramBotToken: "8874775555:AAHq7tfmQmuJadW5Tc3QfLiw9xVxkmYigBg",
+    telegramChatId: "-5429006451",
+    web3formsAccessKey: "0874c239-929a-4155-8e5e-01f663e946a4",
+    heroImg: "images/01.webp",
+    saleBadge: "-45%",
+    currencySymbol: "AZN",
+    web3forms_from_name: "Интерактивная развивающая игра «Вращающиеся прыгающие утята»",
+    web3forms_subject: "Yeni Sifariş — Интерактивная развивающая игра «Вращающиеся прыгающие утята»",
+    web3forms_redirect: "success.html",
+
+    packages: [
+        {
+            id: "single",
+            newPrice: "26.99",
+            oldPrice: "36.99",
+            isPopular: true,
+            isActiveDefault: true,
+            shippingCost: "3.00",
+            isFreeShipping: false
+        } 
+    ],
+
+    narrativeGrid: [
+        { type: "image", src: "images/02.webp" },
+        { type: "text", translationKey: "narrativeText1" },
+        { type: "spec-overlay", src: "images/03.webp", align: "left", showOverlay: false },
+        { type: "text", translationKey: "narrativeText2" },
+        { type: "spec-overlay", src: "images/04.webp", align: "right", showOverlay: false },
+        { type: "spec-overlay", src: "images/05.webp", align: "left", showOverlay: false },
+        { type: "text", translationKey: "narrativeText3" },
+        { type: "spec-overlay", src: "images/06.webp", align: "left", showOverlay: false }
+    ],
+
+    i18n: {
+        az: {
+            shippingLabelSingle: "Çatdırılma: +3 ₼",
+            shippingLabelDouble: "🎉 PULSUZ ÇATDIRILMA 🚚",
+            fromName: "Интерактивная развивающая игра «Вращающиеся прыгающие утята» - AZ",
+            subjectLine: "Yeni Sifariş — Интерактивная развивающая игра «Вращающиеся прыгающие утята»",
+            tickerItems: ["SÜRƏTLİ ÇATDIRILMA", "QAPIDA ÖDƏNİŞ"],
+            heroTitle: "«Fırlanan Hoppanan Ördəklər»: Uşağınızın sevimli əyləncəsi və inkişafı!",
+            timerTitle: "Xüsusi endirimli qiymət etibarlıdır:",
+            timerHours: "Saat",
+            timerMinutes: "Dəqiqə",
+            timerSeconds: "Saniyə",
+            packageNames: { single: "1 ədəd", double: "2 ədəd (Sərfəli)" },
+            packageDataAttrs: {
+                single: "Интерактивная развивающая игра «Вращающиеся прыгающие утята» - 1 ədəd + 3 ₼ çatdırılma - 26.99 ₼",
+                double: "Интерактивная развивающая игра «Вращающиеся прыгающие утята» - 2 ədəd (PULSUZ ÇATDIRILMA) - 49.99 ₼"
+            },
+            popularRibbon: "Çox Sərfəli",
+            stockWarning: "Məhdud sayda: anbarda cəmi <span class='outlined-badge'>5 ədəd</span> qaldı!",
+            deliveryTitle: "Operativ kuryer çatdırılması",
+            deliveryDesc: "Ödəniş etməzdən əvvəl bağlamanı kuryerdən birbaşa əlinizdə yoxlayın.",
+            ctaText: "Endirimlə sifariş etmək",
+            narrativeText1: "Bu oyuncaq <b>interaktiv dizaynı</b> sayəsində körpələrin diqqətini dərhal cəlb edir. <b>Hərəkətli və musiqili</b> funksiyaları uşaqların vizual və eşitmə qabiliyyətini gücləndirir.",
+            narrativeText2: "Davamlı materiallardan hazırlanan bu oyun dəsti <b>tamamilə təhlükəsizdir</b>. Körpələrin motor bacarıqlarını inkişaf etdirmək üçün ən yaxşı seçimdir.",
+            narrativeText3: "Sadəcə işə salın və utyaların <b>maraqlı hərəkətlərinə</b> tamaşa edin! Uşaqların oyun vaxtını daha əyləncəli və effektiv etmək üçün mükəmməl vasitədir.",
+            specsTitle: "Məhsulun texniki xüsusiyyətləri",
+            technicalSpecs: [
+                { label: "Material", value: "Ekoloji ABS plastik" },
+                { label: "Yaş kateqoriyası", value: "3 yaşdan yuxarı" },
+                { label: "İş rejimi", value: "Batareya ilə" },
+                { label: "İdarəetmə", value: "Avtomatik" },
+                { label: "Ölçü", value: "Kompyakt və portativ" }
+            ],
+            reviewsSectionTitle: "Müştərilərimizin rəyləri",
+            reviews: [
+                { stars: "★★★★★", author: "Aynur Ə.", text: "Çox maraqlı oyuncaqdır, uşağım saatlarla oynayır. Çatdırılma sürətli oldu." },
+                { stars: "★★★★★", author: "Elvin M.", text: "Keyfiyyəti əladır, plastiki möhkəmdir. Hədiyyə üçün ideal seçimdir." },
+                { stars: "★★★★★", author: "Gülnarə K.", text: "Uşaqların inkişafı üçün çox faydalı bir oyun. Çox məmnun qaldıq." },
+                { stars: "★★★★★", author: "Rəşad V.", text: "Sifarişim qısa müddətdə gəldi, məhsul tam şəkillərdəki kimidir." },
+                { stars: "★★★★★", author: "Nəzrin S.", text: "Dizaynı çox gülməlidir, evdə hamı bəyəndi. Qiymətinə görə əla məhsuldur." }
+            ],
+            faqTitle: "Tez-tez verilən suallar",
+            faqs: [
+                { question: "Məhsulun batareyaları daxildə gəlirmi?", answer: "Xeyr, məhsulun rahat daşınması üçün batareyalar dəstə daxil deyil. Standart batareyalarla işləyir." },
+                { question: "Oyuncaq hansı yaş qrupu üçün nəzərdə tutulub?", answer: "Oyuncaq 3 yaş və yuxarı uşaqlar üçün nəzərdə tutulub. Kiçik detalların udulması təhlükəsi olmadığı üçün çox təhlükəsizdir." },
+                { question: "Çatdırılma hansı bölgələrə edilir?", answer: "Bakı və ölkənin bütün bölgələrinə kuryer və poçt vasitəsilə 1-3 iş günü ərzində operativ çatdırılma mövcuddur." }
+            ],
+            checkoutTitle: "Sifarişi rəsmiləşdirin",
+            checkoutSubtitle: "Əlaqə məlumatlarınızı daxil edin, çatdırılma ünvanını dəqiqləşdirmək üçün zəng edəcəyik.",
+            labelName: "Adınız",
+            labelPhone: "Əlaqə nömrəniz",
+            submitBtnText: "İndi endirimlə sifariş et",
+            securityText: "🔒 Şəxsi məlumatlarınız ucdan uca şifrləmə ilə qorunur",
+            footerCompany: "EcoBeauty LLC",
+            footerPhone: "ТЕЛ: +99477 602-23-22",
+            footerPolicyText: "Məxfilik siyasəti",
+            alertEmptyPhone: "Zəhmət olmasa, telefon nömrənizi daxil edin",
+            alertMinPhone: "Telefon nömrəsi ən azı 9 simvoldan ibarət olmalıdır",
+            alertMaxPhone: "Telefon nömrəsi 28 simvoldan çox olmamalıdır",
+            alertPatternPhone: "Telefon nömrəsi yalnış daxil edilib.",
+            alertPatternName: "Ad yalnız hərflərdən ibarət olmalıdır.",
+            process_title: "Sifarişi necə etməli?",
+            step_1_title: "Saytda müraciət",
+            step_1_desc: "Sifariş formasında adınızı və nömrənizi qeyd edin",
+            step_2_title: "Təsdiqləmə",
+            step_2_desc: "Menecer təfərrüatları dəqiqləşdirmək üçün zəng edəcək",
+            step_3_title: "Sürətli çatdırılma",
+            step_3_desc: "Kuryer sifarişinizi birbaşa qapınıza çatdıracaq",
+            step_4_title: "Təhvil alarkən ödəniş",
+            step_4_desc: "Məhsulu yoxlayıb nəğd və ya kartla ödəyirsiniz"
+        },
+        ru: {
+            shippingLabelSingle: "Доставка: +3 ₼",
+            shippingLabelDouble: "🎉 БЕСПЛАТНАЯ ДОСТАВКА 🚚",
+            fromName: "Интерактивная развивающая игра «Вращающиеся прыгающие утята» - RU",
+            subjectLine: "Новый заказ — Интерактивная развивающая игра «Вращающиеся прыгающие утята»",
+            tickerItems: ["БЫСТРАЯ ДОСТАВКА", "ОПЛАТА ПРИ ПОЛУЧЕНИИ"],
+            heroTitle: "«Вращающиеся прыгающие утята»: Развлечение и развитие для вашего ребенка!",
+            timerTitle: "Спеццена действует еще:",
+            timerHours: "Часов",
+            timerMinutes: "Минут",
+            timerSeconds: "Секунд",
+            packageNames: { single: "1 шт.", double: "2 шт. (Выгодно)" },
+            packageDataAttrs: {
+                single: "Интерактивная развивающая игра «Вращающиеся прыгающие утята» - 1 шт. + 3 ₼ доставка - 26.99 ₼",
+                double: "Интерактивная развивающая игра «Вращающиеся прыгающие утята» - 2 шт. (БЕСПЛАТНАЯ ДОСТАВКА) - 49.99 ₼"
+            },
+            popularRibbon: "Самый Выгодный Выбор",
+            stockWarning: "Осталось всего <span class='outlined-badge'>5 шт.</span> по скидке!",
+            deliveryTitle: "Оперативная курьерская доставка",
+            deliveryDesc: "Проверка посылки до внесения оплаты прямо в руки.",
+            ctaText: "Заказать со скидкой",
+            narrativeText1: "Эта игра с <b>интерактивным дизайном</b> сразу захватывает внимание ребенка. <b>Подвижные элементы и звуковые эффекты</b> развивают визуальное восприятие и слух.",
+            narrativeText2: "Изготовлено из <b>безопасных материалов</b>, этот набор идеально подходит для детей. Развивает мелкую моторику и координацию движений.",
+            narrativeText3: "Просто включите игрушку и наблюдайте за <b>веселыми движениями</b> утят! Лучший способ сделать игровое время полезным и увлекательным.",
+            specsTitle: "Технические характеристики",
+            technicalSpecs: [
+                { label: "Материал", value: "Эко-пластик ABS" },
+                { label: "Возраст", value: "3+ лет" },
+                { label: "Питание", value: "От батареек" },
+                { label: "Управление", value: "Автоматическое" },
+                { label: "Вес", value: "Легкий и удобный" }
+            ],
+            reviewsSectionTitle: "Отзывы наших покупателей",
+            reviews: [
+                { stars: "★★★★★", author: "Самира В.", text: "Очень увлекательная игрушка, ребенок в восторге. Доставка быстрая." },
+                { stars: "★★★★★", author: "Заур М.", text: "Качество пластика отличное, запаха нет. Рекомендую!" },
+                { stars: "★★★★★", author: "Елена П.", text: "Отличный способ занять ребенка надолго. Очень довольны." },
+                { stars: "★★★★★", author: "Алексей И.", text: "Все пришло в целости, игрушка работает исправно. Спасибо." },
+                { stars: "★★★★★", author: "Лейла А.", text: "Очень милая и забавная игра, отлично смотрится. Стоит своих денег." }
+            ],
+            faqTitle: "Часто задаваемые вопросы",
+            faqs: [
+                { question: "Нужно ли покупать батарейки отдельно?", answer: "Да, для безопасности при транспортировке батарейки не входят в комплект поставки. Используются стандартные элементы питания." },
+                { question: "Для какого возраста лучше всего подходит игра?", answer: "Игра предназначена для детей от 3 лет. Детали крупные и безопасные, подходят для активного ежедневного использования." },
+                { question: "Как осуществляется доставка по стране?", answer: "Мы доставляем заказы курьерской службой по всему Азербайджану. Срок доставки составляет от 1 до 3 рабочих дней." }
+            ],
+            checkoutTitle: "Оформите ваш заказ",
+            checkoutSubtitle: "Оставьте ваши контакты, мы перезвоним для подтверждения адреса доставки.",
+            labelName: "Ваше имя",
+            labelPhone: "Контактный телефон",
+            submitBtnText: "Заказать со скидкой",
+            securityText: "🔒 Ваши персональные данные полностью защищены",
+            footerCompany: "EcoBeauty LLC",
+            footerPhone: "ТЕЛ: +99477 602-23-22",
+            footerPolicyText: "Политика конфиденциальности",
+            alertEmptyPhone: "Пожалуйста, введите номер телефона",
+            alertMinPhone: "Номер должен содержать не менее 9 символов",
+            alertMaxPhone: "Номер не должен превышать 28 символов",
+            alertPatternPhone: "Номер телефона введен неверно.",
+            alertPatternName: "Имя должно содержать только буквы.",
+            process_title: "Как сделать заказ?",
+            step_1_title: "Заявка на сайте",
+            step_1_desc: "Оставьте имя и номер телефона в форме заказа",
+            step_2_title: "Подтверждение",
+            step_2_desc: "Менеджер перезвонит для уточнения деталей",
+            step_3_title: "Быстрая доставка",
+            step_3_desc: "Курьер доставит ваш заказ прямо до двери",
+            step_4_title: "Оплата при получении",
+            step_4_desc: "Проверяете товар и оплачиваете наличными или картой"
+        }
+    }
+};

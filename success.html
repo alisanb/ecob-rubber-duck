@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Спасибо за заказ!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2206596209770725');
+        fbq('track', 'PageView');
+    </script>
+    <style>
+        .main_wrapper {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Compacted Header Section */
+        .success_hero {
+            width: 100%;
+            display: flex;    
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px 16px 20px 16px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            box-sizing: border-box;
+        }
+
+        .success_icon {
+            width: 44px;
+            height: 44px;
+            background: var(--accent-gold, #EA580C);
+            color: #ffffff;
+            border-radius: 50%;
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25);
+        }
+
+        .success_hero .main_title {
+            margin: 0 0 6px 0;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary-dark, #0B1849);
+        }
+
+        .success_hero .subtitle {
+            margin: 0;
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.4;
+            max-width: 380px;
+        }
+
+        /* Upsell Section Layout */
+        .upsell_section {
+            padding: 24px 16px 36px 16px;
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            box-sizing: border-box;
+        }
+
+        .upsell_header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .upsell_section_title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #0B1849;
+            margin: 0 0 6px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .upsell_section_desc {
+            font-size: 12.5px;
+            color: #64748b;
+            margin: 0 auto;
+            line-height: 1.4;
+            max-width: 360px;
+        }
+
+        .upsell_list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Refined Card Design (40% Image Col) */
+        .upsell_card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            padding: 12px;
+            gap: 12px;
+            box-sizing: border-box;
+            width: 100%;
+            align-items: center; /* Vertical alignment balance */
+        }
+
+        .upsell_badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #DC2626;
+            color: #ffffff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            z-index: 10;
+            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+        }
+
+        /* 40% Width Left Column with Centered Gallery Preview */
+        .upsell_gallery_col {
+            width: 40%;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .upsell_main_img_box {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f1f5f9;
+        }
+
+        .upsell_main_img_box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.2s ease;
+        }
+
+        .upsell_thumbs_list {
+            display: flex;
+            justify-content: space-between;
+            gap: 3px;
+        }
+
+        .upsell_thumbs_list span {
+            flex: 1;
+            aspect-ratio: 1 / 1;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid transparent;
+            opacity: 0.65;
+            transition: all 0.2s ease;
+        }
+
+        .upsell_thumbs_list span.active {
+            border-color: #EA580C;
+            opacity: 1;
+        }
+
+        .upsell_thumbs_list span img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Right Content Column */
+        .upsell_info_col {
+            width: 60%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
+            padding-right: 28px; /* Room for badge */
+            box-sizing: border-box;
+        }
+
+        .upsell_info_col h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0B1849;
+            margin: 0 0 4px 0;
+            line-height: 1.25;
+        }
+
+        .upsell_price_box {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin: 2px 0 6px 0;
+        }
+
+        .upsell_price_box .old-cost {
+            font-size: 12px;
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+
+        .upsell_price_box .new-cost {
+            font-size: 18px;
+            font-weight: 800;
+            color: #DC2626;
+        }
+
+        .upsell_info_col p {
+            font-size: 11.5px;
+            color: #475569;
+            margin: 0 0 10px 0;
+            line-height: 1.35;
+        }
+
+        .upsell_btn {
+            width: 100%;
+            background: #EA580C;
+            color: #ffffff;
+            border: none;
+            padding: 9px 10px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(234, 88, 12, 0.2);
+        }
+
+        .upsell_btn:hover {
+            background: #C2410C;
+        }
+
+        .upsell_btn.added {
+            background: #10B981 !important;
+            color: #ffffff !important;
+            cursor: default;
+            box-shadow: none !important;
+        }
+
+        .btn_back_container {
+            text-align: center;
+            background-color: #f8fafc;
+            padding: 10px 0 30px 0;
+            width: 100%;
+        }
+
+        .btn_back {
+            background-color: #0B1849;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+    </style>
+    <script src="upsell_config.js"></script>
+</head>
+<body>
+    <div class="main_wrapper">
+        <div class="success_hero">
+            <div class="success_icon">✓</div>
+            <h1 class="main_title" id="success-title">Спасибо за заказ!</h1>
+            <p class="subtitle" id="success-desc">Ваша заявка принята. Менеджер свяжется с вами в ближайшее время.</p>
+        </div>
+
+        <section class="upsell_section" id="upsell-section" style="display:none;">
+            <div class="upsell_header">
+                <h2 class="upsell_section_title" id="upsell-title">⚡ Добавьте к заказу</h2>
+                <p class="upsell_section_desc" id="upsell-desc">Специальное предложение только для этой сессии!</p>
+            </div>
+            <div class="upsell_list" id="upsell-list"></div>
+        </section>
+
+        <div class="btn_back_container">
+            <a href="index.html" class="btn_back" id="success-back-btn">Вернуться на сайт</a>
+        </div>
+
+        <footer class="footer_section">
+            <div class="footer_content">
+                <p class="company_name" id="footer-company"></p>
+                <p id="footer-phone"></p>
+                <a href="polit.html" target="_blank" class="policy_link" id="footer-policy"></a>
+            </div>
+        </footer>
+    </div>
+
+    <iframe name="upsell_iframe" id="upsell_iframe" style="display:none;"></iframe>
+<!-- Include config files -->
+<script src="config.js"></script>
+<script src="upsell_config.js"></script>
+
+<script>
+    // Helper to fetch client's IP address
+    async function getClientIp() {
+        try {
+            const response = await fetch('https://api.ipify.org?format=json');
+            const data = await response.json();
+            return data.ip || 'Bilinmir';
+        } catch (e) {
+            return 'Bilinmir';
+        }
+    }
+
+    // Universal Telegram Message Dispatcher Engine
+    async function sendOrUpdateTelegramOrder() {
+        const botToken = landingConfig.telegramBotToken;
+        let chatId = landingConfig.telegramChatId;
+
+        if (!botToken || !chatId) {
+            console.warn("Telegram Bot Token or Chat ID missing in config.js");
+            return;
+        }
+
+        // Clean Chat ID string (ensures numeric Telegram group identifier format)
+        chatId = String(chatId).replace(/[^0-9-]/g, '');
+
+        const clientName = localStorage.getItem('client_name') || 'Göstərilməyib';
+        const clientPhone = localStorage.getItem('client_phone') || 'Göstərilməyib';
+        const clientPackage = localStorage.getItem('client_package') || 'Məhsul';
+        const activeLang = localStorage.getItem('landing_lang') || 'az';
+
+        // Extract clean product title from i18n config or landing settings
+        const productTitle = (landingConfig.i18n && landingConfig.i18n[activeLang] && landingConfig.i18n[activeLang].fromName)
+            ? landingConfig.i18n[activeLang].fromName
+            : (landingConfig.web3forms_from_name || "Məhsul");
+
+        // Retrieve domain URL & fetch IP Address
+        const websiteUrl = window.location.origin || window.location.hostname;
+
+        // Gather all accepted upsells in real-time
+        let upsellTextBlocks = [];
+        if (typeof upsellConfig !== 'undefined' && upsellConfig.products) {
+            upsellConfig.products.forEach(prod => {
+                if (localStorage.getItem(`purchased_${prod.id}`) === 'true') {
+                    const pName = prod.names[activeLang] || prod.names['ru'] || prod.names['az'];
+                    const count = upsellTextBlocks.length + 1;
+                    
+                    const suffix = (count === 1) ? 'st' : (count === 2) ? 'nd' : (count === 3) ? 'rd' : 'th';
+                    
+                    upsellTextBlocks.push(`<b>${count}${suffix} Upsell product:</b> ${pName}\n<b>Price:</b> ${prod.price} AZN`);
+                }
+            });
+        }
+
+        // Construct requested message structure
+        let message = `📦 <b>${productTitle}</b> — ${clientPackage}\n\n`;
+        message += `<b>Name:</b> ${clientName}\n`;
+        message += `<b>Number:</b> ${clientPhone}\n\n`;
+        message += `🌐 <b>Source:</b> ${websiteUrl}\n`;
+
+        if (upsellTextBlocks.length > 0) {
+            message += `\n--- <b>UPSELLS</b> ---\n` + upsellTextBlocks.join('\n\n');
+        }
+
+        const payload = {
+            chat_id: chatId,
+            text: message,
+            parse_mode: 'HTML'
+        };
+
+        const existingMsgId = sessionStorage.getItem('telegram_msg_id');
+
+        try {
+            if (existingMsgId) {
+                // Edit existing group message when an upsell is added
+                await fetch(`https://api.telegram.org/bot${botToken}/editMessageText`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        ...payload,
+                        message_id: existingMsgId
+                    })
+                });
+            } else {
+                // Post initial lead receipt to the group
+                const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                if (data.ok && data.result) {
+                    sessionStorage.setItem('telegram_msg_id', data.result.message_id);
+                } else {
+                    console.error("Telegram API Error:", data);
+                }
+            }
+        } catch (error) {
+            console.error('Telegram Transmission Error:', error);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const activeLang = urlParams.get('lang') === 'az' ? 'az' : (localStorage.getItem('landing_lang') === 'az' ? 'az' : 'ru');
+        
+        const trans = upsellConfig.i18n[activeLang] || upsellConfig.i18n['ru'];
+        document.documentElement.lang = activeLang;
+        document.title = trans.title;
+        document.getElementById('success-title').textContent = trans.successTitle;
+        document.getElementById('success-desc').textContent = trans.successDesc;
+        document.getElementById('success-back-btn').textContent = trans.backBtn;
+        document.getElementById('success-back-btn').href = `index.html?lang=${activeLang}`;
+        
+        document.getElementById('upsell-title').textContent = trans.upsellSectionTitle;
+        document.getElementById('upsell-desc').textContent = trans.upsellSectionDesc;
+
+        document.getElementById('footer-company').textContent = trans.footerCompany;
+        document.getElementById('footer-phone').textContent = trans.footerPhone || 'TEL: +99477 602-23-22';
+        const policyLink = document.getElementById('footer-policy');
+        if (policyLink) {
+            policyLink.textContent = trans.footerPolicyText || 'Məxfilik siyasəti';
+            policyLink.href = `polit.html?lang=${activeLang}`;
+        }
+
+        document.getElementById('upsell-section').style.display = 'block';
+        const upsellList = document.getElementById('upsell-list');
+
+        // Send main lead message to Telegram group
+        sendOrUpdateTelegramOrder();
+
+        // Render Upsell Cards
+        upsellConfig.products.forEach(prod => {
+            const card = document.createElement('div');
+            card.className = 'upsell_card';
+            card.id = `card_${prod.id}`;
+
+            const pName = prod.names[activeLang] || prod.names['ru'];
+            const pDesc = prod.descriptions[activeLang] || prod.descriptions['ru'];
+            const isAdded = localStorage.getItem(`purchased_${prod.id}`) === 'true';
+
+            const mainImg = prod.images[0];
+            const thumbsHtml = prod.images.slice(1, 5).map((img, i) => {
+                return `<span data-img-idx="${i + 1}"><img src="${img}" alt="thumbnail"></span>`;
+            }).join('');
+
+            card.innerHTML = `
+                <span class="upsell_badge">${prod.discount}</span>
+                <div class="upsell_gallery_col">
+                    <div class="upsell_main_img_box">
+                        <img src="${mainImg}" id="main_img_${prod.id}" alt="${pName}">
+                    </div>
+                    <div class="upsell_thumbs_list" id="thumbs_${prod.id}">
+                        <span class="active" data-img-idx="0"><img src="${prod.images[0]}" alt="thumbnail"></span>
+                        ${thumbsHtml}
+                    </div>
+                </div>
+                <div class="upsell_info_col">
+                    <h3>${pName}</h3>
+                    <div class="upsell_price_box">
+                        <span class="old-cost">${prod.oldPrice} ${trans.currency}</span>
+                        <span class="new-cost">${prod.price} ${trans.currency}</span>
+                    </div>
+                    <p>${pDesc}</p>
+                    <button class="upsell_btn ${isAdded ? 'added' : ''}" 
+                            id="btn_${prod.id}" 
+                            ${isAdded ? 'disabled' : ''}>
+                        ${isAdded ? trans.addedText : trans.addToOrderBtn}
+                    </button>
+                </div>
+            `;
+
+            upsellList.appendChild(card);
+
+            // Thumbnail switching logic
+            const thumbsContainer = document.getElementById(`thumbs_${prod.id}`);
+            const mainImageElement = document.getElementById(`main_img_${prod.id}`);
+            const thumbs = thumbsContainer.querySelectorAll('span');
+
+            thumbs.forEach(thumb => {
+                thumb.addEventListener('click', () => {
+                    thumbs.forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
+                    mainImageElement.style.opacity = '0.3';
+                    setTimeout(() => {
+                        const idx = parseInt(thumb.getAttribute('data-img-idx'), 10);
+                        mainImageElement.src = prod.images[idx];
+                        mainImageElement.style.opacity = '1';
+                    }, 120);
+                });
+            });
+
+            // One-click upsell handler
+            const actionBtn = document.getElementById(`btn_${prod.id}`);
+            actionBtn.addEventListener('click', async () => {
+                if (localStorage.getItem(`purchased_${prod.id}`) === 'true') return;
+
+                actionBtn.disabled = true;
+                actionBtn.textContent = trans.addingText;
+                
+                localStorage.setItem(`purchased_${prod.id}`, 'true');
+
+                // Update Telegram notification in real-time
+                await sendOrUpdateTelegramOrder();
+
+                actionBtn.textContent = trans.addedText;
+                actionBtn.classList.add('added');
+            });
+        });
+    });
+</script>
+</body>
+</html>
